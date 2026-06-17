@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' data:;" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <nav class="tabs">
+      <button class="tab active" data-tab="timer">计时</button>
+      <button class="tab" data-tab="stats">统计</button>
+      <button class="tab" data-tab="settings">设置</button>
+    </nav>
+
+    <main class="panel active" id="panel-timer">
+      <div class="mode-pills">
+        <button class="pill active" data-mode="focus">专注</button>
+        <button class="pill" data-mode="short">短休息</button>
+        <button class="pill" data-mode="long">长休息</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 220 220">
+          <circle class="ring-bg" cx="110" cy="110" r="100" />
+          <circle class="ring-fg" cx="110" cy="110" r="100" />
+        </svg>
+        <div class="time-display">
+          <div class="time" id="time">25:00</div>
+          <div class="round-info" id="round-info">第 1 轮</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="btn-start">开始</button>
+        <button class="btn" id="btn-reset">重置</button>
+        <button class="btn" id="btn-skip">跳过</button>
+      </div>
+
+      <div class="today">今天已完成 <span id="today-count">0</span> 个番茄</div>
+    </main>
+
+    <main class="panel" id="panel-stats">
+      <h2>统计</h2>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-today">0</div>
+          <div class="stat-label">今天</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-week">0</div>
+          <div class="stat-label">本周</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">总计</div>
+        </div>
+      </div>
+      <h3>最近 7 天</h3>
+      <div class="bars" id="bars"></div>
+      <h3>历史记录</h3>
+      <ul class="history" id="history"></ul>
+      <button class="btn" id="btn-clear-history">清空历史</button>
+    </main>
+
+    <main class="panel" id="panel-settings">
+      <h2>设置</h2>
+      <label class="row">
+        <span>专注时长（分钟）</span>
+        <input type="number" id="cfg-focus" min="1" max="180" />
+      </label>
+      <label class="row">
+        <span>短休息（分钟）</span>
+        <input type="number" id="cfg-short" min="1" max="60" />
+      </label>
+      <label class="row">
+        <span>长休息（分钟）</span>
+        <input type="number" id="cfg-long" min="1" max="120" />
+      </label>
+      <label class="row">
+        <span>每几轮长休息</span>
+        <input type="number" id="cfg-long-every" min="2" max="12" />
+      </label>
+      <label class="row toggle">
+        <span>提示音</span>
+        <input type="checkbox" id="cfg-sound" />
+      </label>
+      <label class="row toggle">
+        <span>自动开始下一阶段</span>
+        <input type="checkbox" id="cfg-auto" />
+      </label>
+      <div class="settings-actions">
+        <button class="btn primary" id="btn-save">保存</button>
+        <button class="btn" id="btn-defaults">恢复默认</button>
+      </div>
+      <p class="hint">修改后需要点击"保存"才会生效，正在进行的计时会重置。</p>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

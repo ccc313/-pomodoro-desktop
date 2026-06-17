@@ -1,0 +1,43 @@
+{
+  "name": "pomodoro-desktop",
+  "version": "1.0.0",
+  "description": "桌面番茄钟 - 基于 Electron 的番茄工作法计时器",
+  "main": "main.js",
+  "author": "cuijiawen",
+  "license": "MIT",
+  "keywords": [
+    "pomodoro",
+    "tomato-timer",
+    "electron",
+    "desktop-app",
+    "productivity"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/你的用户名/pomodoro-desktop"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.cuijiawen.pomodoro-desktop",
+    "productName": "番茄钟",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
