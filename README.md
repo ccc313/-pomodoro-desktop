@@ -45,7 +45,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/cc313/pomodoro-desktop.git
+git clone https://github.com/ccc313/-pomodoro-desktop.git
 cd pomodoro-desktop
 
 # 安装依赖
