@@ -18,8 +18,8 @@
   },
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder",
-    "pack": "electron-builder --dir"
+    "pack": "electron-packager . '番茄钟' --platform=win32 --arch=x64 --out=release --icon=icon.ico --overwrite",
+    "dist": "npm run pack && powershell Compress-Archive -Path release/'番茄钟-win32-x64/*' -DestinationPath release/'番茄钟-v1.0.0.zip' -Force"
   },
   "build": {
     "appId": "com.cuijiawen.pomodoro-desktop",
@@ -28,16 +28,14 @@
       "output": "release"
     },
     "win": {
-      "target": "nsis",
-      "icon": "icon.ico"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "target": "portable",
+      "icon": "icon.ico",
+      "sign": null
     }
   },
   "devDependencies": {
     "electron": "^33.4.11",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "electron-packager": "^17.1.2"
   }
 }

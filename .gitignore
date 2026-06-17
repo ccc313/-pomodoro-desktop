@@ -2,8 +2,8 @@
 node_modules/
 
 # Build output
-dist/
 release/
+dist/
 
 # IDE
 .vscode/

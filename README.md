@@ -34,7 +34,14 @@
 | localStorage | 设置与统计数据持久化 |
 | [electron-builder](https://www.electron.build/) | 打包分发 |
 
-## 🚀 快速开始
+## 📥 下载使用
+
+> **无需安装 Node.js，下载即用！**
+
+1. 前往 [Releases 页面](https://github.com/ccc313/-pomodoro-desktop/releases) 下载最新版 `番茄钟-v1.0.0.zip`
+2. 解压后双击 `番茄钟.exe` 即可运行
+
+## 🚀 开发者运行
 
 ### 环境要求
 
@@ -55,13 +62,13 @@ npm install
 npm start
 ```
 
-### 打包为 Windows 安装包
+### 打包为 Windows 可执行文件
 
 ```bash
-npm run build
+npm run pack
 ```
 
-安装包将生成在 `release/` 目录下。
+打包文件生成在 `release/` 目录，压缩后即可分发。
 
 ## 📁 项目结构
 
